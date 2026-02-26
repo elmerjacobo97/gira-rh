@@ -10,9 +10,11 @@ const CX = SIZE / 2;
 const CY = SIZE / 2;
 const R = 210;
 
+const r6 = (n: number) => Math.round(n * 1e6) / 1e6;
+
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  return { x: r6(cx + r * Math.cos(rad)), y: r6(cy + r * Math.sin(rad)) };
 }
 
 function describeArc(startAngle: number, endAngle: number) {
@@ -137,13 +139,13 @@ export function Wheel() {
               const midAngle = startAngle + segmentAngle / 2;
               const textRad = R * 0.63;
               const tAngle = (midAngle - 90) * (Math.PI / 180);
-              const tx = CX + textRad * Math.cos(tAngle);
-              const ty = CY + textRad * Math.sin(tAngle);
+              const tx = r6(CX + textRad * Math.cos(tAngle));
+              const ty = r6(CY + textRad * Math.sin(tAngle));
               const textRot = getTextRotation(midAngle);
               const isPlayed = player.played;
               const checkRad = R * 0.82;
-              const cx2 = CX + checkRad * Math.cos(tAngle);
-              const cy2 = CY + checkRad * Math.sin(tAngle);
+              const cx2 = r6(CX + checkRad * Math.cos(tAngle));
+              const cy2 = r6(CY + checkRad * Math.sin(tAngle));
 
               return (
                 <g key={player.id}>

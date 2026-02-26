@@ -14,6 +14,7 @@ export const PLAYER_COLORS = [
   '#F48FB1',
   '#AED581',
   '#E879F9',
+  '#FFA726',
 ];
 
 export interface Player {
@@ -61,105 +62,40 @@ const BASE_PLAYERS = [
   { id: 'p8', name: 'Harum', color: PLAYER_COLORS[7] },
   { id: 'p9', name: 'Lalito', color: PLAYER_COLORS[8] },
   { id: 'p10', name: 'Esmir', color: PLAYER_COLORS[9] },
+  { id: 'p11', name: 'Xiomara', color: PLAYER_COLORS[10] },
 ];
 
 const INITIAL_PLAYERS: Player[] = BASE_PLAYERS.map((p) => ({ ...p, points: 0, played: false }));
 
-// Pool grande de retos — 100% aptos para reuniones remotas
+// Retos para junta semanal — aptos para RH, Diseño y Dev
 const INITIAL_CHALLENGES: Challenge[] = [
   // =========================
-  // 🎉 FUN (8)
+  // 🎉 FUN (3)
   // =========================
   { id: 'f1', text: 'Imita a un famoso durante 15 segundos. El equipo adivina quién es.', type: 'fun', used: false },
-  { id: 'f2', text: 'Cuenta el chiste más malo que sepas, sin reírte mientras lo dices.', type: 'fun', used: false },
-  { id: 'f3', text: 'Describe tu semana usando solo 5 emojis (dilos en voz alta).', type: 'fun', used: false },
-  { id: 'f4', text: 'Haz una mímica de una película o serie sin hablar. El equipo adivina.', type: 'fun', used: false },
-  {
-    id: 'f5',
-    text: 'Actúa como si fuera tu primer día de trabajo y te presentan al equipo.',
-    type: 'fun',
-    used: false,
-  },
-  { id: 'f6', text: 'Describe tu trabajo como si fuera una película de acción.', type: 'fun', used: false },
-  { id: 'f7', text: 'Muestra un objeto de tu escritorio que tenga historia y cuéntala.', type: 'fun', used: false },
-  { id: 'f8', text: 'Si fueras una app, ¿cuál serías y por qué?', type: 'fun', used: false },
+  { id: 'f2', text: 'Haz una mímica de una película o serie sin hablar. El equipo adivina.', type: 'fun', used: false },
+  { id: 'f3', text: 'Cuenta el chiste más malo que sepas, sin reírte mientras lo dices.', type: 'fun', used: false },
 
   // =========================
-  // 💼 PRO (6) – reflexión ligera
+  // 💼 PRO (3) – reflexión ligera
   // =========================
-  { id: 'p1', text: 'Menciona una habilidad que hayas mejorado este año.', type: 'pro', used: false },
-  { id: 'p2', text: '¿Qué herramienta te hace la vida más fácil en el trabajo?', type: 'pro', used: false },
-  { id: 'p3', text: 'Comparte un consejo profesional que te hubiera gustado recibir antes.', type: 'pro', used: false },
-  { id: 'p4', text: '¿Qué pequeña mejora podríamos hacer como equipo?', type: 'pro', used: false },
-  { id: 'p5', text: '¿Qué parte de tu trabajo disfrutas más?', type: 'pro', used: false },
-  { id: 'p6', text: 'Menciona algo que hayas aprendido recientemente en tu rol.', type: 'pro', used: false },
+  { id: 'p1', text: 'Comparte el logro más interesante de tu semana (además de lo que ya contaste).', type: 'pro', used: false },
+  { id: 'p2', text: '¿Qué parte de tu trabajo disfrutas más y por qué?', type: 'pro', used: false },
+  { id: 'p3', text: 'Comparte un aprendizaje o consejo que tuvieras esta semana.', type: 'pro', used: false },
 
   // =========================
-  // 🎨 CREATIVE (6)
+  // 🎨 CREATIVE (3)
   // =========================
-  { id: 'c1', text: 'Improvisa un poema corto sobre el trabajo remoto (4 líneas).', type: 'creative', used: false },
+  { id: 'c1', text: 'Explica tu trabajo como si se lo contaras a un niño de 5 años.', type: 'creative', used: false },
   { id: 'c2', text: 'Crea un eslogan para el equipo en este momento.', type: 'creative', used: false },
-  { id: 'c3', text: 'Explica tu trabajo como si se lo contaras a un niño de 5 años.', type: 'creative', used: false },
-  { id: 'c4', text: 'Inventa un beneficio nuevo que la empresa debería ofrecer.', type: 'creative', used: false },
-  { id: 'c5', text: 'Haz el pitch de una app totalmente inútil pero convincente.', type: 'creative', used: false },
-  {
-    id: 'c6',
-    text: 'Inventa el nombre y slogan de una startup basada en tu trabajo actual.',
-    type: 'creative',
-    used: false,
-  },
+  { id: 'c3', text: 'Inventa un beneficio loco que la empresa debería ofrecer.', type: 'creative', used: false },
 
   // =========================
-  // 🎁 SURPRISE (8) – mecánica de juego
+  // 🎁 SURPRISE (3)
   // =========================
-  {
-    id: 's1',
-    text: 'Haz una celebración exagerada de victoria durante 10 segundos.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's2',
-    text: 'Da un mini discurso motivacional al equipo como si estuvieran por lanzar el proyecto más grande del año.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's3',
-    text: 'Haz tu mejor pose épica frente a cámara y mantenla 10 segundos sin reírte.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's4',
-    text: 'Imita cómo reaccionarías si el proyecto acaba de romper récords históricos.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's5',
-    text: 'Haz un reconocimiento creativo y divertido a alguien del equipo.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's6',
-    text: 'Reto grupal: todos deben decir una palabra que describa al jugador actual. Luego el grupo califica su reacción.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's7',
-    text: 'Actúa como si estuvieras recibiendo un premio internacional por tu trabajo.',
-    type: 'surprise',
-    used: false,
-  },
-  {
-    id: 's8',
-    text: 'Improvisa un anuncio publicitario exagerado sobre tu propio rol en la empresa.',
-    type: 'surprise',
-    used: false,
-  },
+  { id: 's1', text: 'Haz una celebración exagerada de victoria durante 10 segundos.', type: 'surprise', used: false },
+  { id: 's2', text: 'Haz un reconocimiento creativo y divertido a alguien del equipo.', type: 'surprise', used: false },
+  { id: 's3', text: 'Da un mini discurso motivacional al equipo de máximo 30 segundos.', type: 'surprise', used: false },
 ];
 
 export const useGameStore = create<GameState>()(

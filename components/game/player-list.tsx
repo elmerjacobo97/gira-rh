@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Pencil } from 'lucide-react';
 import { useGameStore } from '@/lib/store';
@@ -69,14 +70,23 @@ export function PlayerList() {
                       : { background: 'rgba(255,255,255,0.05)' }
                 }
               >
-                {/* Color dot */}
+                {/* Avatar */}
                 <div
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-8 h-8 rounded-full shrink-0 overflow-hidden border-2"
                   style={{
-                    backgroundColor: player.played ? 'rgba(255,255,255,0.2)' : player.color,
-                    boxShadow: player.played ? 'none' : `0 0 6px ${player.color}`,
+                    borderColor: player.played ? 'rgba(255,255,255,0.15)' : player.color,
+                    boxShadow: player.played ? 'none' : `0 0 8px ${player.color}80`,
+                    opacity: player.played ? 0.5 : 1,
                   }}
-                />
+                >
+                  <Image
+                    src={player.avatar}
+                    alt={player.name}
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
                 {/* Name */}
                 <div className="flex-1 min-w-0">

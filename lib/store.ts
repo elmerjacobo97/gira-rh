@@ -21,6 +21,7 @@ export interface Player {
   id: string;
   name: string;
   color: string;
+  avatar: string;
   points: number;
   played: boolean;
 }
@@ -52,17 +53,17 @@ export interface GameState {
 }
 
 const BASE_PLAYERS = [
-  { id: 'p1', name: 'Elmer', color: PLAYER_COLORS[0] },
-  { id: 'p2', name: 'Ehúd', color: PLAYER_COLORS[1] },
-  { id: 'p3', name: 'Esdras', color: PLAYER_COLORS[2] },
-  { id: 'p4', name: 'Abdiel', color: PLAYER_COLORS[3] },
-  { id: 'p5', name: 'Joss', color: PLAYER_COLORS[4] },
-  { id: 'p6', name: 'Jess', color: PLAYER_COLORS[5] },
-  { id: 'p7', name: 'Lu', color: PLAYER_COLORS[6] },
-  { id: 'p8', name: 'Harum', color: PLAYER_COLORS[7] },
-  { id: 'p9', name: 'Lalito', color: PLAYER_COLORS[8] },
-  { id: 'p10', name: 'Esmir', color: PLAYER_COLORS[9] },
-  { id: 'p11', name: 'Xiomara', color: PLAYER_COLORS[10] },
+  { id: 'p1',  name: 'Elmer',   color: PLAYER_COLORS[0],  avatar: '/avatars/elmer.png'   },
+  { id: 'p2',  name: 'Ehúd',    color: PLAYER_COLORS[1],  avatar: '/avatars/ehud.png'    },
+  { id: 'p3',  name: 'Esdras',  color: PLAYER_COLORS[2],  avatar: '/avatars/esdras.png'  },
+  { id: 'p4',  name: 'Abdiel',  color: PLAYER_COLORS[3],  avatar: '/avatars/abdiel.png'  },
+  { id: 'p5',  name: 'Joss',    color: PLAYER_COLORS[4],  avatar: '/avatars/joss.png'    },
+  { id: 'p6',  name: 'Jess',    color: PLAYER_COLORS[5],  avatar: '/avatars/jess.png'    },
+  { id: 'p7',  name: 'Lu',      color: PLAYER_COLORS[6],  avatar: '/avatars/lu.png'      },
+  { id: 'p8',  name: 'Harum',   color: PLAYER_COLORS[7],  avatar: '/avatars/harum.png'   },
+  { id: 'p9',  name: 'Lalito',  color: PLAYER_COLORS[8],  avatar: '/avatars/lao.png'     },
+  { id: 'p10', name: 'Esmir',   color: PLAYER_COLORS[9],  avatar: '/avatars/esmir.png'   },
+  { id: 'p11', name: 'Xiomara', color: PLAYER_COLORS[10], avatar: '/avatars/xime.png'    },
 ];
 
 const INITIAL_PLAYERS: Player[] = BASE_PLAYERS.map((p) => ({ ...p, points: 0, played: false }));

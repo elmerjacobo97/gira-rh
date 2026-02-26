@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useGameStore } from '@/lib/store';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -69,10 +70,10 @@ export function ChallengeModal() {
                   <motion.div
                     initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
                     transition={{ delay: 0.15, type: 'spring', bounce: 0.55 }}
-                    className="rounded-full flex items-center justify-center text-2xl font-black text-white"
-                    style={{ width: 72, height: 72, backgroundColor: player.color, boxShadow: `0 0 32px ${player.color}90` }}
+                    className="rounded-full overflow-hidden"
+                    style={{ width: 72, height: 72, boxShadow: `0 0 32px ${player.color}90`, border: `3px solid ${player.color}` }}
                   >
-                    {player.name[0].toUpperCase()}
+                    <Image src={player.avatar} alt={player.name} width={72} height={72} className="w-full h-full object-cover" />
                   </motion.div>
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.22 }} className="text-center">
                     <p className="text-white/40 text-xs uppercase tracking-widest font-bold mb-0.5">¡Le toca a…</p>

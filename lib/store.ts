@@ -73,7 +73,7 @@ const INITIAL_CHALLENGES: Challenge[] = [
   // 🎉 FUN (3)
   // =========================
   { id: 'f1', text: 'Imita a un famoso durante 15 segundos. El equipo adivina quién es.', type: 'fun', used: false },
-  { id: 'f2', text: 'Haz una mímica de una película o serie sin hablar. El equipo adivina.', type: 'fun', used: false },
+  { id: 'f2', text: 'Escribe en el chat el nombre de una película o serie usando solo emojis. El equipo adivina.', type: 'fun', used: false },
   { id: 'f3', text: 'Cuenta el chiste más malo que sepas, sin reírte mientras lo dices.', type: 'fun', used: false },
 
   // =========================
